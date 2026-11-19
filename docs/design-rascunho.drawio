@@ -1,6 +1,6 @@
-<mxfile host="Electron">
-  <diagram name="Página-1" id="3tPGtXb7FD2CqN9Gh8kX">
-    <mxGraphModel dx="7091" dy="1422" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+<mxfile host="Electron" pages="2">
+  <diagram name="Observabilidade — Telemetria de Requisição e Auditoria  #1" id="3tPGtXb7FD2CqN9Gh8kX">
+    <mxGraphModel dx="6900" dy="1310" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -145,6 +145,49 @@
         </mxCell>
         <mxCell id="QvFDJiKfUQ6ZBvjTQtZ8-15" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;Decisões de arquitetura&lt;/h1&gt;&lt;p&gt;O Fluxo será divido em duas etapas uma sincrona e outra asincrona, para evitar atrasos na resposta da api.&lt;/p&gt;&lt;p&gt;A partir da entrada no Middleare até a inserção na fila será feita de forma sincrona, a leitura da fila até o registro no ropositório será assincrono.&lt;/p&gt;&lt;p&gt;Para implementar a fila optei por utilizar o Channels do .net, pois pela a natureza da operação, telemetria, que é secundária não a risco para o negócio caso ocorra perda de dados. Com Channels se tem um solução nativa e altamente perfomática em memória para a solução do problema&lt;/p&gt;" vertex="1">
           <mxGeometry height="260" width="850" x="-760" y="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="RtSHxYbFB2zOTtqyfajI" name="Segurança - Rate Limiting por IP  #2">
+    <mxGraphModel dx="1398" dy="825" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="TneWNUSe4g50H5MV49pm-4" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Client" vertex="1">
+          <mxGeometry height="60" width="30" x="80" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="TneWNUSe4g50H5MV49pm-5" edge="1" parent="1" source="TneWNUSe4g50H5MV49pm-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="NmCiVyn6md7GIMwV_tx4-1">
+          <mxGeometry relative="1" x="0.7119" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="380" />
+              <mxPoint x="150" y="380" />
+            </Array>
+            <mxPoint x="270" y="350.42" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TneWNUSe4g50H5MV49pm-6" connectable="0" parent="TneWNUSe4g50H5MV49pm-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Request" vertex="1">
+          <mxGeometry relative="1" x="0.0438" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NmCiVyn6md7GIMwV_tx4-3" edge="1" parent="1" source="NmCiVyn6md7GIMwV_tx4-1" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;" target="NmCiVyn6md7GIMwV_tx4-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NmCiVyn6md7GIMwV_tx4-4" edge="1" parent="1" source="NmCiVyn6md7GIMwV_tx4-1" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;entryX=1;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;" target="TneWNUSe4g50H5MV49pm-4">
+          <mxGeometry relative="1" x="-0.0036" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NmCiVyn6md7GIMwV_tx4-1" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":RateLimitMiddleware" vertex="1">
+          <mxGeometry height="300" width="160" x="270" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="NmCiVyn6md7GIMwV_tx4-2" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":NexusPay-API" vertex="1">
+          <mxGeometry height="300" width="100" x="600" y="230" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
